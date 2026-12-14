@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuku Slay by Hana — Curated Nail Buffet & Booking</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            ivory: {
+              50: '#FFFDFB',
+              100: '#FDF8F5',
+              200: '#F8EFEA',
+            },
+            blush: {
+              50: '#FFF5F7',
+              100: '#FCE7EC',
+              200: '#F8D0DA',
+              300: '#F1A9BC',
+              400: '#E57A98',
+              500: '#D45478',
+              600: '#B83B5E',
+            },
+            mauve: {
+              400: '#C47D88',
+              500: '#A85D6A',
+              600: '#8C4451',
+            },
+            burgundy: {
+              700: '#6D2E3B',
+              800: '#521E29',
+              900: '#38121B',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(140, 68, 81, 0.16)',
+            'card': '0 4px 20px -4px rgba(56, 18, 27, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF8F5;
+      color: #38121B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E5C1C8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A85D6A;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blush-200 selection:text-burgundy-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Top Navigation / Header -->
+  <header class="sticky top-0 z-30 bg-ivory-50/90 backdrop-blur-md border-b border-blush-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- Brand Info -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blush-400 via-mauve-500 to-burgundy-800 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="header-studio-name" class="font-serif text-xl sm:text-2xl font-bold text-burgundy-900 truncate leading-tight">
+              Kuku Slay by Hana
+            </h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blush-100 text-burgundy-800 text-[10px] sm:text-xs font-bold border border-blush-200">
+              <svg class="w-3 h-3 text-blush-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+              </svg>
+              Curated Buffet
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-burgundy-800/80 mt-0.5">
+            <span id="header-subtitle" class="font-semibold text-mauve-600">Boutique Nail Studio & Press-On</span>
+            <span class="text-blush-300">•</span>
+            <span class="inline-flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-mauve-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span id="header-hours">Senin – Kamis 09.00 – 21.00 | Jumat Close | Sabtu – Minggu 08.00 – 18.00</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Owner Mode Trigger Button -->
+      <button
+        id="btn-owner-mode"
+        type="button"
+        onclick="openOwnerAuthOrPanel()"
+        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blush-200 bg-white hover:bg-blush-50 text-burgundy-900 text-xs font-bold shadow-2xs transition active:scale-95"
+      >
+        <svg id="owner-lock-icon" class="w-3.5 h-3.5 text-mauve-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+        <span id="owner-btn-label">Owner</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero / Curated Nail Buffet Banner -->
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-5 pb-2">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blush-100 via-ivory-200 to-blush-50 border border-blush-200/80 p-5 sm:p-7 shadow-soft">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="max-w-2xl">
+          <span id="hero-badge-text" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-mauve-600 text-xs font-bold mb-2.5 shadow-2xs">
+            <svg class="w-3.5 h-3.5 text-blush-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/>
+            </svg>
+            Curated Nail Buffet • Mulai dari Rp 50.000
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy-900 leading-tight mb-2">
+            Craft Your Dream Set with <span class="italic text-blush-600">Effortless</span> Finger-by-Finger Pricing
+          </h2>
+          <p id="hero-desc-text" class="text-xs sm:text-sm text-burgundy-800/90 leading-relaxed">
+            Mulai dari paket dasar <strong>Manicure + Gel Polish (Rp 50.000)</strong>, lalu bebas pilih desain satuan maupun <strong>Mix Combo / Layering</strong> per jari—seperti <em>Cat Eye + Chrome, Marble + Chrome, hingga Cat Eye + 3D / Painting</em>.
+          </p>
+        </div>
+        <!-- Studio Hours Card -->
+        <div class="bg-white/95 backdrop-blur-xs border border-blush-200 rounded-2xl p-3.5 sm:p-4 shrink-0 md:w-72 shadow-2xs">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-mauve-600 mb-1.5">Jam Operasional Studio</p>
+          <ul class="text-xs text-burgundy-900 space-y-1">
+            <li class="flex justify-between"><span>Senin – Kamis</span><span id="card-hours-wd" class="font-bold">09.00 – 21.00</span></li>
+            <li class="flex justify-between text-blush-600"><span>Jumat</span><span id="card-hours-fri" class="font-bold">Close (Libur)</span></li>
+            <li class="flex justify-between"><span>Sabtu – Minggu</span><span id="card-hours-we" class="font-bold">08.00 – 18.00</span></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Decorative circles -->
+      <div class="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-blush-200/50 blur-2xl"></div>
+      <div class="pointer-events-none absolute right-20 -bottom-12 w-36 h-36 rounded-full bg-mauve-400/20 blur-xl"></div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-5 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column (7 cols): Step 1 Base, Step 2 Signature Nail Art Buffet + Mix Combo, Step 3 Add-ons -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- ==================== STEP 1: BASE & PREP ESSENTIALS ==================== -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 border border-blush-200/80 shadow-card space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-blush-100 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-burgundy-800 text-white font-bold text-xs flex items-center justify-center shadow-2xs">1</span>
+              <div>
+                <h3 class="font-bold text-burgundy-900 text-base">Base & Prep Essentials</h3>
+                <p class="text-xs text-burgundy-800/75">Paket dasar wajib manicure & gel polish untuk 10 jari</p>
+              </div>
+            </div>
+            <span id="step1-subtotal-badge" class="px-3 py-1 rounded-xl bg-blush-50 text-burgundy-800 text-xs font-bold border border-blush-200">
+              Base: Rp 50.000
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Mandatory Base Card -->
+            <div class="rounded-2xl p-4 bg-ivory-100/90 border-2 border-mauve-500/70 flex flex-col justify-between relative">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-burgundy-800 text-white flex items-center justify-center text-xs">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-mauve-600 bg-white px-2 py-0.5 rounded-md border border-blush-200">
+                    Start Paket Wajib
+                  </span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-mauve-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+                </svg>
+              </div>
+
+              <div class="my-1">
+                <h4 class="font-bold text-burgundy-900 text-sm">Manicure + Gel Polish (10 Fingers)</h4>
+                <ul class="text-xs text-burgundy-800/85 mt-1.5 space-y-1">
+                  <li class="flex items-center justify-between">
+                    <span>• Clean Manicure & Cuticle Care</span>
+                    <span id="disp-price-manicure" class="font-semibold text-burgundy-900">Rp 20.000</span>
+                  </li>
+                  <li class="flex items-center justify-between">
+                    <span>• Gel Polish Base (10 Fingers)</span>
+                    <span id="disp-price-gel" class="font-semibold text-burgundy-900">Rp 30.000</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="pt-2.5 mt-2.5 border-t border-blush-200/70 flex items-center justify-between">
+                <span class="text-xs text-burgundy-800">Start Harga Paket</span>
+                <span id="disp-base-combined" class="text-sm font-extrabold text-burgundy-900">Rp 50.000</span>
+              </div>
+            </div>
+
+            <!-- Optional Soft Tip Extension Toggle Card -->
+            <button
+              id="btn-toggle-extension"
+              type="button"
+              onclick="toggleExtension()"
+              class="text-left rounded-2xl p-4 border-2 transition-all flex flex-col justify-between active:scale-[0.99] border-blush-200 bg-white hover:border-mauve-400"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2 w-full">
+                <div class="flex items-center gap-2">
+                  <span id="ext-checkbox-icon" class="w-6 h-6 rounded-lg border-2 border-blush-300 bg-ivory-100 text-transparent flex items-center justify-center text-xs transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy-800 bg-ivory-100 px-2 py-0.5 rounded-md">
+                    Optional
+                  </span>
+                </div>
+                <span id="ext-status-pill" class="text-[11px] font-semibold text-burgundy-800/70">Tap to add</span>
+              </div>
+
+              <div class="my-1">
+                <h4 class="font-bold text-burgundy-900 text-sm">Soft Tip Extension</h4>
+                <p class="text-xs text-burgundy-800/80 mt-1 leading-relaxed">
+                  Lightweight full-cover tips (Almond, Coffin, Square, or Oval) for all 10 fingers.
+                </p>
+              </div>
+
+              <div class="pt-2.5 mt-2.5 border-t border-blush-100 flex items-center justify-between w-full">
+                <span class="text-xs text-burgundy-800">Extension Add-On</span>
+                <span id="disp-price-ext" class="text-sm font-extrabold text-mauve-600">+ Rp 35.000</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 2: SIGNATURE NAIL ART MENU (10 FINGERS) ==================== -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 border border-blush-200/80 shadow-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blush-100 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-burgundy-800 text-white font-bold text-xs flex items-center justify-center shadow-2xs">2</span>
+              <div>
+                <h3 class="font-bold text-burgundy-900 text-base">Signature & Mix Nail Art Menu <span class="text-xs font-normal text-mauve-600">(10 Fingers)</span></h3>
+                <p class="text-xs text-burgundy-800/75">Pilih desain satuan atau <strong>Mix / Layering Combo</strong> per jari (maksimal 10 jari)</p>
+              </div>
+            </div>
+            <button
+              id="btn-reset-fingers"
+              type="button"
+              onclick="resetFingers()"
+              class="hidden text-xs font-semibold text-blush-600 hover:text-burgundy-900 underline underline-offset-2"
+            >
+              Clear Finger Selection
+            </button>
+          </div>
+
+          <!-- Visual 10-Finger Tracker Bar -->
+          <div class="bg-ivory-100 rounded-2xl p-4 border border-blush-200/70 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+              <span class="font-bold text-burgundy-900">
+                Styled: <span id="used-fingers-count" class="text-blush-600 text-sm">0</span> / 10 Fingers
+              </span>
+              <span id="plain-fingers-info" class="text-burgundy-800 font-medium">
+                (Remaining <strong>10 fingers</strong> stay glossy Gel Polish)
+              </span>
+            </div>
+
+            <!-- 10 Visual Nail Slots -->
+            <div id="finger-slots-visual" class="grid grid-cols-10 gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Quick Legend -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] sm:text-[11px] text-burgundy-800/80 pt-0.5">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-400"></span> Luxe & Glow</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Editorial Texture</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Artistry & 3D</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Mix / Layering Combo</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blush-200"></span> Gel Polish</span>
+            </div>
+          </div>
+
+          <!-- Quick Filter Tabs -->
+          <div id="design-filter-tabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Design Options List (Single + Mix Combo) -->
+          <div id="design-categories-list" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- ==================== STEP 3: EXTRA TOUCHES / ADD-ONS ==================== -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 border border-blush-200/80 shadow-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blush-100 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-burgundy-800 text-white font-bold text-xs flex items-center justify-center shadow-2xs">3</span>
+              <div>
+                <h3 class="font-bold text-burgundy-900 text-base">Extra Touches & Add-Ons <span class="text-xs font-normal text-burgundy-800/70">(Optional)</span></h3>
+                <p class="text-xs text-burgundy-800/75">Tambahan remove gel/extension atau aksesoris charm</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="addons-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (5 cols): Sticky Your Custom Set & Reserve Your Slot + Inspo + Payment -->
+      <div id="booking-panel" class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+
+        <!-- Card: Your Custom Set Summary -->
+        <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-soft">
+          <div class="flex items-center justify-between border-b border-blush-100 pb-3.5 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-blush-100 text-burgundy-800 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-burgundy-900 text-base">Your Custom Set</h3>
+                <p class="text-[11px] text-burgundy-800/70">Rincian harga & estimasi durasi pengerjaan</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="resetAllSelections()"
+              class="text-xs font-semibold text-mauve-600 hover:text-blush-600 underline underline-offset-2"
+            >
+              Reset All
+            </button>
+          </div>
+
+          <!-- Itemized Breakdown -->
+          <div id="summary-breakdown-list" class="space-y-2 text-xs">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Totals Section -->
+          <div class="mt-4 pt-3.5 border-t border-dashed border-blush-200 space-y-2">
+            <div class="flex items-center justify-between text-xs text-burgundy-800">
+              <span>Curated Set Subtotal</span>
+              <span id="summary-package-total" class="font-bold text-burgundy-900">Rp 50.000</span>
+            </div>
+
+            <div id="summary-addons-row" class="hidden flex items-center justify-between text-xs text-burgundy-800">
+              <span>Extra Add-Ons</span>
+              <span id="summary-addons-total" class="font-bold text-burgundy-900">Rp 0</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-burgundy-800">
+              <span class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-mauve-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                Estimated Session Time
+              </span>
+              <span id="summary-duration" class="font-semibold text-burgundy-900">1 hr</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-blush-100">
+              <span class="text-sm font-bold text-burgundy-900">Estimated Total</span>
+              <span id="summary-grand-total" class="text-xl font-extrabold text-burgundy-800">Rp 50.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 4: RESERVE YOUR SLOT, INSPO & PAYMENT ==================== -->
+        <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-soft">
+          <div class="flex items-center gap-2.5 border-b border-blush-100 pb-3.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-blush-100 text-burgundy-800 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-burgundy-900 text-base">Reserve Slot, Inspo & Payment</h3>
+              <p class="text-[11px] text-burgundy-800/70">Lengkapi jadwal, upload foto inspo & pilih metode bayar</p>
+            </div>
+          </div>
+
+          <form id="booking-form" class="space-y-4" onsubmit="handleBookingSubmit(event)">
+            <!-- Nama Pelanggan -->
+            <div>
+              <label for="cust-name" class="block text-xs font-semibold text-burgundy-900 mb-1">
+                Your Name <span class="text-blush-600">*</span>
+              </label>
+              <input
+                id="cust-name"
+                type="text"
+                required
+                placeholder="e.g., Nadya Putri"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-100 border border-blush-200 text-sm text-burgundy-900 placeholder:text-burgundy-800/40 focus:outline-none focus:border-mauve-500 focus:bg-white transition"
+              />
+            </div>
+
+            <!-- Tipe Layanan -->
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-900 mb-1.5">
+                Experience Type
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  data-service-type="Studio Visit"
+                  onclick="selectServiceType('Studio Visit')"
+                  class="service-type-btn py-2.5 px-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold text-center transition border-burgundy-800 bg-blush-50 text-burgundy-900"
+                >
+                  Studio Visit
+                </button>
+                <button
+                  type="button"
+                  data-service-type="Home Service"
+                  onclick="selectServiceType('Home Service')"
+                  class="service-type-btn py-2.5 px-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold text-center transition border-blush-200 bg-ivory-100 text-burgundy-800 hover:bg-blush-50/60"
+                >
+                  Home Service
+                </button>
+                <button
+                  type="button"
+                  data-service-type="Custom Press-On Nails"
+                  onclick="selectServiceType('Custom Press-On Nails')"
+                  class="service-type-btn py-2.5 px-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold text-center transition border-blush-200 bg-ivory-100 text-burgundy-800 hover:bg-blush-50/60"
+                >
+                  Press-On Set
+                </button>
+              </div>
+            </div>
+
+            <!-- Tanggal Booking -->
+            <div>
+              <label for="booking-date" class="block text-xs font-semibold text-burgundy-900 mb-1">
+                Preferred Date <span class="text-blush-600">*</span>
+              </label>
+              <input
+                id="booking-date"
+                type="date"
+                required
+                onchange="handleDateChange(this)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-100 border border-blush-200 text-sm text-burgundy-900 focus:outline-none focus:border-mauve-500 focus:bg-white transition"
+              />
+              <p id="date-schedule-hint" class="text-[11px] text-mauve-600 font-medium mt-1">
+                Senin–Kamis: 09.00–21.00 | Jumat: Close | Sabtu–Minggu: 08.00–18.00
+              </p>
+            </div>
+
+            <!-- Sesi Jam -->
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-900 mb-1.5">
+                Preferred Time Slot
+              </label>
+              <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- ==================== FORM LANJUTAN: FOTO INSPO PELANGGAN ==================== -->
+            <div class="rounded-2xl p-3.5 bg-ivory-100/90 border border-blush-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold text-burgundy-900 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-blush-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                  Upload Foto Inspo Desain <span class="text-burgundy-800/50 font-normal">(Maks. 3 foto)</span>
+                </label>
+                <span id="inspo-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-mauve-600 border border-blush-200">
+                  0/3 Foto
+                </span>
+              </div>
+
+              <label
+                for="inspo-file-input"
+                class="flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-xl border-2 border-dashed border-blush-300 bg-white hover:bg-blush-50/60 cursor-pointer transition text-center"
+              >
+                <svg class="w-5 h-5 text-mauve-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span class="text-xs font-semibold text-burgundy-900">Tap untuk pilih foto inspirasi dari galeri</span>
+                <span class="text-[10px] text-burgundy-800/65">Format JPG/PNG/WEBP • Bisa pilih hingga 3 referensi kuku</span>
+                <input
+                  id="inspo-file-input"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onchange="handleInspoUpload(event)"
+                  class="hidden"
+                />
+              </label>
+
+              <!-- Thumbnail Preview Grid -->
+              <div id="inspo-preview-grid" class="hidden grid grid-cols-3 gap-2 pt-1">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Link Pinterest / IG Opsional -->
+              <input
+                id="inspo-link"
+                type="url"
+                placeholder="Atau tempel link Pinterest / IG inspo di sini (opsional)..."
+                class="w-full px-3 py-2 rounded-xl bg-white border border-blush-200 text-xs text-burgundy-900 placeholder:text-burgundy-800/40 focus:outline-none focus:border-mauve-500 transition"
+              />
+            </div>
+
+            <!-- Catatan / Request Warna / Bentuk Kuku -->
+            <div>
+              <label for="booking-notes" class="block text-xs font-semibold text-burgundy-900 mb-1">
+                Shade, Nail Shape & Detail Notes <span class="text-burgundy-800/50 font-normal">(Optional)</span>
+              </label>
+              <textarea
+                id="booking-notes"
+                rows="2"
+                placeholder="Contoh: Bentuk almond pendek, base nude pink + cat eye silver + french tip..."
+                class="w-full px-3.5 py-2 rounded-xl bg-ivory-100 border border-blush-200 text-xs sm:text-sm text-burgundy-900 placeholder:text-burgundy-800/40 focus:outline-none focus:border-mauve-500 focus:bg-white transition resize-none"
+              ></textarea>
+            </div>
+
+            <!-- ==================== PILIHAN METODE PEMBAYARAN (CASH, QRIS, TRANSFER) ==================== -->
+            <div class="rounded-2xl p-3.5 bg-blush-50/50 border border-blush-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-burgundy-900 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-mauve-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                  </svg>
+                  Pilih Metode Pembayaran
+                </label>
+                <span class="text-[10px] font-semibold text-mauve-600">DP / Pelunasan</span>
+              </div>
+
+              <!-- 3 Payment Tabs -->
+              <div class="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  data-payment="Cash"
+                  onclick="selectPaymentMethod('Cash')"
+                  class="payment-method-btn py-2.5 px-2 rounded-xl border text-xs font-bold text-center transition border-burgundy-800 bg-burgundy-800 text-white shadow-2xs"
+                >
+                  💵 Cash
+                </button>
+                <button
+                  type="button"
+                  data-payment="QRIS"
+                  onclick="selectPaymentMethod('QRIS')"
+                  class="payment-method-btn py-2.5 px-2 rounded-xl border text-xs font-bold text-center transition border-blush-200 bg-white text-burgundy-900 hover:bg-blush-50"
+                >
+                  📱 QRIS
+                </button>
+                <button
+                  type="button"
+                  data-payment="Transfer"
+                  onclick="selectPaymentMethod('Transfer')"
+                  class="payment-method-btn py-2.5 px-2 rounded-xl border text-xs font-bold text-center transition border-blush-200 bg-white text-burgundy-900 hover:bg-blush-50"
+                >
+                  🏦 Transfer
+                </button>
+              </div>
+
+              <!-- Dynamic Payment Detail Box -->
+              <div id="payment-detail-box" class="bg-white rounded-xl p-3.5 border border-blush-200/90 text-xs">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-burgundy-800 via-mauve-600 to-blush-600 hover:opacity-95 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-[0.99]"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.188-1.359a9.93 9.93 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.93 9.93 0 0012.031 2zm5.816 14.254c-.246.691-1.43 1.32-1.973 1.402-.504.078-1.141.109-1.84-.113-.426-.137-.973-.316-1.676-.621-2.953-1.273-4.883-4.246-5.031-4.441-.145-.195-1.203-1.602-1.203-3.055s.762-2.168 1.031-2.465c.27-.297.59-.371.785-.371.195 0 .391.004.562.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.121.32.023.516-.098.195-.148.316-.293.488-.148.172-.309.383-.441.516-.148.148-.301.309-.129.605.172.297.766 1.262 1.645 2.043 1.129 1.008 2.082 1.32 2.379 1.469.297.148.469.125.641-.074.172-.195.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.812 2.012.961.297.148.492.223.566.344.074.125.074.715-.172 1.406z"/>
+              </svg>
+              <span>Preview & Book via WhatsApp</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Floating Bottom Bar -->
+  <div id="mobile-floating-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur-md border-t border-blush-200 px-4 py-3 shadow-[0_-8px_20px_rgba(0,0,0,0.06)]">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-1.5 text-[11px] text-burgundy-800">
+          <span id="mobile-bar-fingers" class="font-bold text-blush-600">0/10 styled</span>
+          <span>•</span>
+          <span id="mobile-bar-duration">1 hr</span>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span id="mobile-bar-price" class="text-base font-extrabold text-burgundy-900">Rp 50.000</span>
+        </div>
+      </div>
+      <a
+        href="#booking-panel"
+        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-burgundy-800 to-blush-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 active:scale-95"
+      >
+        <span>Reserve Slot</span>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-blush-100 bg-ivory-50 py-6 px-4 text-center text-xs text-burgundy-800/70 pb-24 lg:pb-6">
+    <p class="font-bold text-burgundy-900" id="footer-studio-name">Kuku Slay by Hana</p>
+    <p class="mt-1" id="footer-hours">Senin – Kamis 09.00 – 21.00 • Jumat Close • Sabtu – Minggu 08.00 – 18.00</p>
+  </footer>
+
+  <!-- ==================== MODAL 1: RECEIPT & WHATSAPP REDIRECT PREVIEW ==================== -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-blush-200 animate-pop">
+      <div class="bg-gradient-to-r from-blush-100 to-ivory-200 px-5 py-4 flex items-center justify-between border-b border-blush-200">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-white text-burgundy-800 flex items-center justify-center shadow-2xs font-bold text-xs">
+            ✓
+          </span>
+          <div>
+            <h4 class="font-bold text-burgundy-900 text-sm">Booking Summary Preview</h4>
+            <p class="text-[11px] text-burgundy-800">Siap dikirim ke WhatsApp Studio</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('receipt-modal')" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-burgundy-800 flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[68vh] overflow-y-auto text-xs">
+        <div class="bg-ivory-100 rounded-2xl p-3.5 border border-blush-100 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-burgundy-800">Guest Name</span>
+            <span id="rec-name" class="font-bold text-burgundy-900">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-burgundy-800">Experience Type</span>
+            <span id="rec-type" class="font-semibold text-mauve-600">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-burgundy-800">Preferred Slot</span>
+            <span id="rec-schedule" class="font-bold text-burgundy-900 text-right">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-burgundy-800">Payment Method</span>
+            <span id="rec-payment" class="font-bold text-burgundy-900">-</span>
+          </div>
+          <div id="rec-inspo-row" class="hidden pt-1.5 border-t border-blush-200/70 space-y-1.5">
+            <span class="text-burgundy-800 block">Foto Inspo Terlampir (<span id="rec-inspo-count">0</span>):</span>
+            <div id="rec-inspo-thumbs" class="flex gap-2 overflow-x-auto"></div>
+            <p id="rec-inspo-link-text" class="hidden text-[11px] text-mauve-600 break-all"></p>
+            <p class="text-[10px] text-blush-600 font-semibold">*Jangan lupa lampirkan foto inspo ini di chat WhatsApp setelah klik Send ya kak!</p>
+          </div>
+          <div id="rec-notes-row" class="hidden pt-1.5 border-t border-blush-200/70">
+            <span class="text-burgundy-800 block mb-0.5">Shade & Design Notes:</span>
+            <p id="rec-notes" class="text-burgundy-900 italic break-words">-</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-bold text-burgundy-900 mb-2">Custom Set Breakdown:</p>
+          <div id="rec-items" class="space-y-1.5 border-b border-dashed border-blush-200 pb-3">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="pt-2.5 space-y-1.5">
+            <div class="flex justify-between text-burgundy-800">
+              <span>Estimated Session Time</span>
+              <span id="rec-duration" class="font-semibold text-burgundy-900">-</span>
+            </div>
+            <div class="flex justify-between text-sm font-extrabold text-burgundy-800 pt-1">
+              <span>Estimated Total</span>
+              <span id="rec-total">Rp 50.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-4 bg-ivory-50 border-t border-blush-100 flex flex-col sm:flex-row gap-2">
+        <button
+          type="button"
+          onclick="copyReceiptText()"
+          class="sm:w-2/5 py-2.5 px-3 rounded-xl border border-blush-200 bg-white hover:bg-blush-50 text-burgundy-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+        >
+          Copy Summary
+        </button>
+        <a
+          id="wa-direct-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sm:w-3/5 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition"
+        >
+          Send to WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: OWNER PASSWORD LOGIN ==================== -->
+  <div id="owner-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-blush-200 animate-pop">
+      <div class="bg-gradient-to-r from-burgundy-800 to-mauve-600 px-5 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-blush-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <h4 class="font-bold text-sm">Owner Access Verification</h4>
+        </div>
+        <button type="button" onclick="closeModal('owner-login-modal')" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs font-bold">
+          ✕
+        </button>
+      </div>
+      <form onsubmit="verifyOwnerPassword(event)" class="p-5 space-y-4">
+        <p class="text-xs text-burgundy-800 leading-relaxed">
+          Masukkan kode password owner untuk mengedit harga menu, menambah desain kombinasi, mengubah info pembayaran, atau mengatur jam operasional langsung dari halaman ini.
+        </p>
+        <div>
+          <label for="owner-pass-input" class="block text-xs font-bold text-burgundy-900 mb-1">Password Owner</label>
+          <input
+            id="owner-pass-input"
+            type="password"
+            inputmode="numeric"
+            required
+            placeholder="Masukkan kode password..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-100 border border-blush-200 text-sm font-bold tracking-widest text-burgundy-900 focus:outline-none focus:border-burgundy-800 focus:bg-white"
+          />
+        </div>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            onclick="closeModal('owner-login-modal')"
+            class="w-1/3 py-2.5 rounded-xl border border-blush-200 text-xs font-bold text-burgundy-800 hover:bg-ivory-100"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="w-2/3 py-2.5 rounded-xl bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-bold shadow-sm"
+          >
+            Buka Mode Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: OWNER ADMIN EDITOR PANEL ==================== -->
+  <div id="owner-admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy-900/60 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-blush-200 animate-pop flex flex-col max-h-[90vh]">
+      <!-- Admin Header -->
+      <div class="bg-gradient-to-r from-burgundy-900 via-burgundy-800 to-mauve-600 px-5 py-4 text-white flex items-center justify-between shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold uppercase tracking-wider">
+              Admin Unlocked
+            </span>
+            <h4 class="font-bold text-base">Owner Page & Price Editor</h4>
+          </div>
+          <p class="text-[11px] text-blush-100 mt-0.5">Perubahan otomatis tersimpan di browser perangkat ini</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="lockOwnerMode()"
+            class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold"
+          >
+            Kunci Admin
+          </button>
+          <button
+            type="button"
+            onclick="closeModal('owner-admin-modal')"
+            class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex border-b border-blush-100 bg-ivory-50 px-5 pt-3 gap-2 overflow-x-auto shrink-0">
+        <button type="button" onclick="switchAdminTab('prices')" data-admin-tab="prices" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-burgundy-800 text-burgundy-900 bg-white">
+          1. Harga Base & Add-On
+        </button>
+        <button type="button" onclick="switchAdminTab('designs')" data-admin-tab="designs" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-burgundy-800/70 hover:text-burgundy-900">
+          2. Menu Desain & Mix Combo
+        </button>
+        <button type="button" onclick="switchAdminTab('payment')" data-admin-tab="payment" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-burgundy-800/70 hover:text-burgundy-900">
+          3. Info Studio & Payment
+        </button>
+      </div>
+
+      <!-- Admin Body (Scrollable) -->
+      <div class="p-5 overflow-y-auto space-y-5 text-xs flex-1">
+        <!-- TAB 1: BASE & ADDON PRICES -->
+        <div id="admin-tab-prices" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-2xl bg-ivory-100 border border-blush-200">
+              <label class="block font-bold text-burgundy-900 mb-1">Clean Manicure (Rp)</label>
+              <input id="adm-manicure" type="number" step="500" class="w-full px-3 py-2 rounded-xl bg-white border border-blush-200 font-bold text-burgundy-900" />
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory-100 border border-blush-200">
+              <label class="block font-bold text-burgundy-900 mb-1">Gel Polish Base (Rp)</label>
+              <input id="adm-gelPolos" type="number" step="500" class="w-full px-3 py-2 rounded-xl bg-white border border-blush-200 font-bold text-burgundy-900" />
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory-100 border border-blush-200">
+              <label class="block font-bold text-burgundy-900 mb-1">Soft Tip Extension (Rp)</label>
+              <input id="adm-extension" type="number" step="500" class="w-full px-3 py-2 rounded-xl bg-white border border-blush-200 font-bold text-burgundy-900" />
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory-100 border border-blush-200">
+              <label class="block font-bold text-burgundy-900 mb-1">Removal Gel Polish (Rp)</label>
+              <input id="adm-remGel" type="number" step="500" class="w-full px-3 py-2 rounded-xl bg-white border border-blush-200 font-bold text-burgundy-900" />
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory-100 border border-blush-200">
+              <label class="block font-bold text-burgundy-900 mb-1">Removal Extension (Rp)</label>
+              <input id="adm-remExt" type="number" step="500" class="w-full px-3 py-2 rounded-xl bg-white border border-blush-200 font-bold text-burgundy-900" />
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory-100 border border-blush-200">
+              <label class="block font-bold text-burgundy-900 mb-1">Charm / Crystal per pc (Rp)</label>
+              <input id="adm-charm" type="number" step="500" class="w-full px-3 py-2 rounded-xl bg-white border border-blush-200 font-bold text-burgundy-900" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: DESIGN ITEMS & MIX COMBO -->
+        <div id="admin-tab-designs" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-blush-50 p-3 rounded-2xl border border-blush-200">
+            <div>
+              <p class="font-bold text-burgundy-900">Kelola Daftar Desain Satuan & Mix Combo</p>
+              <p class="text-[11px] text-burgundy-800/80">Edit nama, harga per jari, deskripsi, atau tambah varian mix baru.</p>
+            </div>
+            <button
+              type="button"
+              onclick="adminAddNewDesign()"
+              class="px-3 py-2 rounded-xl bg-burgundy-800 text-white font-bold text-xs hover:bg-burgundy-900"
+            >
+              + Tambah Varian Desain
+            </button>
+          </div>
+          <div id="admin-designs-editor-list" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: STUDIO INFO & PAYMENT DETAILS -->
+        <div id="admin-tab-payment" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-burgundy-900 mb-1">Nama Studio</label>
+              <input id="adm-studioName" type="text" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200 font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-burgundy-900 mb-1">Nomor WhatsApp Admin (628...)</label>
+              <input id="adm-waNumber" type="text" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200 font-semibold" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-bold text-burgundy-900 mb-1">Teks Jam Operasional Header</label>
+              <input id="adm-hours" type="text" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200" />
+            </div>
+          </div>
+
+          <div class="border-t border-blush-100 pt-3 space-y-3">
+            <p class="font-bold text-burgundy-900">Pengaturan Keterangan Pembayaran</p>
+            <div>
+              <label class="block font-bold text-burgundy-900 mb-1">Keterangan Pembayaran Cash</label>
+              <textarea id="adm-cashNote" rows="2" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-burgundy-900 mb-1">Atas Nama Rekening Transfer</label>
+                <input id="adm-accountHolder" type="text" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200 font-semibold" />
+              </div>
+              <div>
+                <label class="block font-bold text-burgundy-900 mb-1">Seabank</label>
+                <input id="adm-seabank" type="text" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200 font-semibold" />
+              </div>
+              <div>
+                <label class="block font-bold text-burgundy-900 mb-1">Bank Jatim</label>
+                <input id="adm-bankjatim" type="text" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200 font-semibold" />
+              </div>
+              <div>
+                <label class="block font-bold text-burgundy-900 mb-1">ShopeePay / DANA</label>
+                <input id="adm-ewallet" type="text" class="w-full px-3 py-2 rounded-xl bg-ivory-100 border border-blush-200 font-semibold" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Footer Actions -->
+      <div class="px-5 py-3.5 bg-ivory-50 border-t border-blush-100 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="resetStudioConfigToDefault()"
+          class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold"
+        >
+          Reset ke Pengaturan Awal
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="closeModal('owner-admin-modal')"
+            class="px-4 py-2 rounded-xl border border-blush-200 bg-white text-burgundy-800 text-xs font-bold"
+          >
+            Tutup
+          </button>
+          <button
+            type="button"
+            onclick="saveOwnerAdminChanges()"
+            class="px-5 py-2 rounded-xl bg-gradient-to-r from-burgundy-800 to-blush-600 text-white text-xs font-bold shadow-sm hover:opacity-95"
+          >
+            Simpan Perubahan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    const OWNER_PASSCODE = '262126';
+    const STORAGE_KEY = 'kukuslay_studio_config_v2';
+
+    // Embedded Official QRIS Image for Kuku Slay by Hana
+    const DEFAULT_QRIS_IMAGE = "data:image/jpeg;base64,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";
+
+    // Default Studio Configuration (Editable by Owner with password 262126)
+    const DEFAULT_STUDIO_CONFIG = {
+      studioName: 'Kuku Slay by Hana',
+      subtitle: 'Boutique Nail Studio & Press-On',
+      waNumber: '6285859556966',
+      hours: 'Senin – Kamis 09.00 – 21.00 | Jumat Close | Sabtu – Minggu 08.00 – 18.00',
+      weekdaySlots: ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '20:00'],
+      weekendSlots: ['08:00', '10:00', '12:00', '14:00', '16:00', '17:00'],
+      prices: {
+        manicure: 20000,
+        gelPolos: 30000,
+        extension: 35000,
+        remGel: 15000,
+        remExt: 25000,
+        charm: 4000
+      },
+      paymentInfo: {
+        cashNote: 'Pembayaran tunai (Cash) dilakukan langsung di studio / saat sesi selesai. Mohon siapkan uang pas ya kak ✨',
+        qrisImage: DEFAULT_QRIS_IMAGE,
+        accountHolder: 'Aisyatutsaniyah',
+        seabank: '901655773714',
+        bankJatim: '1016149175',
+        ewallet: '085859556966'
+      },
+      designs: [
+        // Single Designs
+        {
+          key: 'easy',
+          tier: 'luxe',
+          tierLabel: 'Luxe & Glow',
+          name: 'Easy Paint',
+          price: 2500,
+          desc: 'Minimalist line art, polka dots, tiny hearts, micro stars, or soft shimmer.',
+          durationPerFinger: 3,
+          badgeBg: 'bg-pink-50 text-pink-700 border-pink-200',
+          slotColor: 'bg-pink-400 border-pink-500'
+        },
+        {
+          key: 'cateye',
+          tier: 'luxe',
+          tierLabel: 'Luxe & Glow',
+          name: 'Cat Eye & Velvet',
+          price: 3500,
+          desc: 'Luminous magnetic cat eye, velvet aura sheen, glass-bead & heart shimmer.',
+          durationPerFinger: 4,
+          badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+          slotColor: 'bg-rose-400 border-rose-500'
+        },
+        {
+          key: 'ombre',
+          tier: 'luxe',
+          tierLabel: 'Luxe & Glow',
+          name: 'Aura & Ombre',
+          price: 3500,
+          desc: 'Soft blush aura center, milky baby-boomer gradient, or seamless pastel blend.',
+          durationPerFinger: 4,
+          badgeBg: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
+          slotColor: 'bg-fuchsia-400 border-fuchsia-500'
+        },
+        {
+          key: 'french',
+          tier: 'luxe',
+          tierLabel: 'Luxe & Glow',
+          name: 'French Tip',
+          price: 3500,
+          desc: 'Classic crisp French, delicate micro French, pastel tips, or V-cut accent.',
+          durationPerFinger: 4,
+          badgeBg: 'bg-red-50 text-red-700 border-red-200',
+          slotColor: 'bg-red-400 border-red-500'
+        },
+        {
+          key: 'chrome',
+          tier: 'luxe',
+          tierLabel: 'Luxe & Glow',
+          name: 'Chrome & Glazed',
+          price: 4000,
+          desc: 'Glazed pearl finish, champagne/silver mirror glaze, or fine chrome outline.',
+          durationPerFinger: 4,
+          badgeBg: 'bg-orange-50 text-orange-700 border-orange-200',
+          slotColor: 'bg-orange-400 border-orange-500'
+        },
+        {
+          key: 'marble',
+          tier: 'editorial',
+          tierLabel: 'Editorial Texture',
+          name: 'Blooming & Marble',
+          price: 4500,
+          desc: 'Watercolor blooming florals, rose-quartz marble veins, or warm tortoise shell.',
+          durationPerFinger: 5,
+          badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+          slotColor: 'bg-amber-400 border-amber-500'
+        },
+        {
+          key: 'emboss',
+          tier: 'artistry',
+          tierLabel: 'Artistry & 3D',
+          name: '3D Emboss & Droplet',
+          price: 5000,
+          desc: 'Crystal water droplets, cozy knit sweater texture, or sculpted 3D waves.',
+          durationPerFinger: 5,
+          badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+          slotColor: 'bg-purple-500 border-purple-600'
+        },
+        {
+          key: 'hard',
+          tier: 'artistry',
+          tierLabel: 'Artistry & 3D',
+          name: 'Hard Paint & Detail',
+          price: 5000,
+          desc: 'Fine hand-painted botanicals, intricate swirls, crisp checkerboard, or mini motifs.',
+          durationPerFinger: 6,
+          badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+          slotColor: 'bg-purple-500 border-purple-600'
+        },
+        {
+          key: 'sculpting',
+          tier: 'artistry',
+          tierLabel: 'Artistry & 3D',
+          name: '3D Sculpt & Ribbon',
+          price: 5000,
+          desc: 'Hand-molded coquette ribbon bows, sculpted petals, or delicate 3D charms.',
+          durationPerFinger: 7,
+          badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+          slotColor: 'bg-purple-500 border-purple-600'
+        },
+
+        // ==================== NEW MIX / LAYERING COMBO DESIGNS (HIGHER TIER) ====================
+        {
+          key: 'mix_cateye_chrome',
+          tier: 'mix',
+          tierLabel: 'Mix Combo (2 Layer)',
+          name: 'Mix: Base Cat Eye + Chrome / French',
+          price: 6000,
+          desc: 'Base magnet cat eye berkilau ditimpa lapisan chrome glaze, chrome line, atau french tip presisi.',
+          durationPerFinger: 6,
+          badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          slotColor: 'bg-emerald-500 border-emerald-600'
+        },
+        {
+          key: 'mix_marble_chrome',
+          tier: 'mix',
+          tierLabel: 'Mix Combo (2 Layer)',
+          name: 'Mix: Marble / Aura + Chrome',
+          price: 6500,
+          desc: 'Tekstur marble quartz atau aura blush yang dipertegas aksen mirror chrome / metallic swirl.',
+          durationPerFinger: 7,
+          badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          slotColor: 'bg-emerald-500 border-emerald-600'
+        },
+        {
+          key: 'mix_cateye_3d_paint',
+          tier: 'mix',
+          tierLabel: 'Mix Combo (Premium)',
+          name: 'Mix: Cat Eye + 3D Gel / Hard Paint',
+          price: 7500,
+          desc: 'Kombinasi mewah base cat eye dengan lukisan tangan detail (hand-painted) atau timbul 3D emboss.',
+          durationPerFinger: 8,
+          badgeBg: 'bg-teal-50 text-teal-800 border-teal-200',
+          slotColor: 'bg-teal-500 border-teal-600'
+        },
+        {
+          key: 'mix_custom_double',
+          tier: 'mix',
+          tierLabel: 'Mix Combo (Full Custom)',
+          name: 'Mix: Multi-Layer Complex (3+ Teknik)',
+          price: 8500,
+          desc: 'Kombinasi penuh 3 teknik sekaligus dalam 1 jari (misal Aura/Cat Eye + Chrome + 3D Sculpt).',
+          durationPerFinger: 9,
+          badgeBg: 'bg-teal-50 text-teal-800 border-teal-200',
+          slotColor: 'bg-teal-600 border-teal-700'
+        }
+      ]
+    };
+
+    const FILTER_TABS = [
+      { id: 'all', label: 'All Styles' },
+      { id: 'mix', label: '✨ Mix Combo (Rp6k–8.5k)' },
+      { id: 'luxe', label: 'Luxe & Glow (Rp2.5k–4k)' },
+      { id: 'editorial', label: 'Editorial (Rp4.5k)' },
+      { id: 'artistry', label: 'Artistry & 3D (Rp5k)' }
+    ];
+
+    function loadStudioConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...DEFAULT_STUDIO_CONFIG,
+            ...parsed,
+            prices: { ...DEFAULT_STUDIO_CONFIG.prices, ...(parsed.prices || {}) },
+            paymentInfo: { ...DEFAULT_STUDIO_CONFIG.paymentInfo, ...(parsed.paymentInfo || {}) },
+            designs: Array.isArray(parsed.designs) && parsed.designs.length > 0 ? parsed.designs : DEFAULT_STUDIO_CONFIG.designs
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STUDIO_CONFIG));
+    }
+
+    let studioConfig = loadStudioConfig();
+    let isOwnerUnlocked = false;
+
+    // 2. APPLICATION STATE
+    let state = {
+      hasExtension: false,
+      activeFilter: 'all',
+      fingers: {},
+      addons: {
+        remGel: false,
+        remExt: false,
+        charmQty: 0
+      },
+      selectedServiceType: 'Studio Visit',
+      selectedTimeSlot: '09:00',
+      selectedPayment: 'Cash',
+      inspoPhotos: [], // Array of { name, dataUrl }
+      lastFormattedReceipt: ''
+    };
+
+    function syncFingerStateKeys() {
+      const nextFingers = {};
+      studioConfig.designs.forEach((d) => {
+        nextFingers[d.key] = state.fingers[d.key] || 0;
+      });
+      state.fingers = nextFingers;
+    }
+    syncFingerStateKeys();
+
+    // 3. FORMATTING HELPERS
+    function formatRupiah(amount) {
+      return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+    }
+
+    function formatRupiahCompact(amount) {
+      return 'Rp' + Number(amount || 0).toLocaleString('id-ID');
+    }
+
+    function formatDuration(mins) {
+      const m = Number(mins || 0);
+      if (m <= 0) return '0 mins';
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      if (h === 0) return `${r} mins`;
+      if (r === 0) return `${h} hr`;
+      return `${h} hr ${r} mins`;
+    }
+
+    function formatIndonesianDate(dateStr) {
+      if (!dateStr) return '-';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function getDayOfWeek(dateStr) {
+      if (!dateStr) return 1;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d).getDay();
+    }
+
+    function getSlotsForSelectedDate() {
+      const dateStr = document.getElementById('booking-date')?.value;
+      const day = getDayOfWeek(dateStr);
+      if (day === 5) return [];
+      if (day === 0 || day === 6) return studioConfig.weekendSlots;
+      return studioConfig.weekdaySlots;
+    }
+
+    // 4. TOAST NOTIFICATION
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass =
+        type === 'error'
+          ? 'bg-red-700 text-white'
+          : 'bg-burgundy-900 text-ivory-50';
+
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-lg text-xs font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300 opacity-0 translate-y-2`;
+      toast.innerHTML = `<span class="text-blush-300 font-bold">✦</span><span>${message}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // 5. CALCULATION ENGINE
+    function calculateTotals() {
+      const p = studioConfig.prices;
+      const baseMandatory = Number(p.manicure || 0) + Number(p.gelPolos || 0);
+      const extCost = state.hasExtension ? Number(p.extension || 0) : 0;
+
+      let totalUsedFingers = 0;
+      let totalDesignCost = 0;
+      let designDurationMins = 0;
+
+      studioConfig.designs.forEach((opt) => {
+        const count = state.fingers[opt.key] || 0;
+        totalUsedFingers += count;
+        totalDesignCost += count * Number(opt.price || 0);
+        designDurationMins += count * Number(opt.durationPerFinger || 4);
+      });
+
+      const remainingPlainFingers = Math.max(0, 10 - totalUsedFingers);
+      const packageTotal = baseMandatory + extCost + totalDesignCost;
+
+      const remGelCost = state.addons.remGel ? Number(p.remGel || 0) : 0;
+      const remExtCost = state.addons.remExt ? Number(p.remExt || 0) : 0;
+      const charmCost = state.addons.charmQty * Number(p.charm || 0);
+      const addonsTotal = remGelCost + remExtCost + charmCost;
+
+      const grandTotal = packageTotal + addonsTotal;
+
+      let durationMins = 60;
+      if (state.hasExtension) durationMins += 25;
+      durationMins += designDurationMins;
+      if (state.addons.remGel) durationMins += 20;
+      if (state.addons.remExt) durationMins += 30;
+      durationMins += state.addons.charmQty * 2;
+
+      return {
+        baseMandatory,
+        extCost,
+        totalUsedFingers,
+        remainingPlainFingers,
+        totalDesignCost,
+        packageTotal,
+        remGelCost,
+        remExtCost,
+        charmCost,
+        addonsTotal,
+        grandTotal,
+        durationMins
+      };
+    }
+
+    // 6. RENDER FUNCTIONS
+    function renderHeaderAndSlots() {
+      document.getElementById('header-studio-name').textContent = studioConfig.studioName;
+      document.getElementById('footer-studio-name').textContent = studioConfig.studioName;
+      document.getElementById('header-subtitle').textContent = studioConfig.subtitle;
+      document.getElementById('header-hours').textContent = studioConfig.hours;
+      document.getElementById('footer-hours').textContent = studioConfig.hours;
+
+      const baseStart = Number(studioConfig.prices.manicure || 0) + Number(studioConfig.prices.gelPolos || 0);
+      document.getElementById('hero-badge-text').innerHTML = `
+        <svg class="w-3.5 h-3.5 text-blush-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/>
+        </svg>
+        Curated Nail Buffet • Mulai dari ${formatRupiah(baseStart)}
+      `;
+
+      const slots = getSlotsForSelectedDate();
+      const gridEl = document.getElementById('time-slots-grid');
+
+      if (slots.length === 0) {
+        state.selectedTimeSlot = '';
+        gridEl.innerHTML = `
+          <div class="col-span-full py-2.5 px-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">
+            Hari Jumat Studio Close (Libur). Silakan pilih hari lain.
+          </div>
+        `;
+        return;
+      }
+
+      if (!slots.includes(state.selectedTimeSlot)) {
+        state.selectedTimeSlot = slots[0];
+      }
+
+      gridEl.innerHTML = slots
+        .map((slot) => {
+          const active = state.selectedTimeSlot === slot;
+          return `
+            <button
+              type="button"
+              onclick="selectTimeSlot('${slot}')"
+              class="py-2 px-1.5 rounded-xl border text-xs font-bold transition ${
+                active
+                  ? 'border-burgundy-800 bg-burgundy-800 text-white shadow-2xs'
+                  : 'border-blush-200 bg-ivory-100 text-burgundy-900 hover:bg-blush-50'
+              }"
+            >
+              ${slot}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderStep1Base() {
+      const p = studioConfig.prices;
+      const baseCombined = Number(p.manicure || 0) + Number(p.gelPolos || 0);
+      const currentStep1 = baseCombined + (state.hasExtension ? Number(p.extension || 0) : 0);
+
+      document.getElementById('disp-price-manicure').textContent = formatRupiah(p.manicure);
+      document.getElementById('disp-price-gel').textContent = formatRupiah(p.gelPolos);
+      document.getElementById('disp-base-combined').textContent = formatRupiah(baseCombined);
+      document.getElementById('disp-price-ext').textContent = `+ ${formatRupiah(p.extension)}`;
+      document.getElementById('step1-subtotal-badge').textContent = `Base: ${formatRupiah(currentStep1)}`;
+
+      const extBtn = document.getElementById('btn-toggle-extension');
+      const extIcon = document.getElementById('ext-checkbox-icon');
+      const extPill = document.getElementById('ext-status-pill');
+
+      if (state.hasExtension) {
+        extBtn.className =
+          'text-left rounded-2xl p-4 border-2 transition-all flex flex-col justify-between active:scale-[0.99] border-burgundy-800 bg-blush-50/70 shadow-2xs';
+        extIcon.className =
+          'w-6 h-6 rounded-lg border-2 border-burgundy-800 bg-burgundy-800 text-white flex items-center justify-center text-xs transition';
+        extPill.textContent = 'Added';
+        extPill.className = 'text-[11px] font-bold text-burgundy-800';
+      } else {
+        extBtn.className =
+          'text-left rounded-2xl p-4 border-2 transition-all flex flex-col justify-between active:scale-[0.99] border-blush-200 bg-white hover:border-mauve-400';
+        extIcon.className =
+          'w-6 h-6 rounded-lg border-2 border-blush-300 bg-ivory-100 text-transparent flex items-center justify-center text-xs transition';
+        extPill.textContent = 'Tap to add';
+        extPill.className = 'text-[11px] font-semibold text-burgundy-800/70';
+      }
+    }
+
+    function renderStep2Prasmanan() {
+      const calc = calculateTotals();
+
+      document.getElementById('used-fingers-count').textContent = calc.totalUsedFingers;
+      document.getElementById('plain-fingers-info').innerHTML =
+        calc.remainingPlainFingers > 0
+          ? `(Remaining <strong>${calc.remainingPlainFingers} fingers</strong> stay glossy Gel Polish)`
+          : `<span class="text-mauve-600 font-bold">(Full 10-finger custom set!)</span>`;
+
+      const resetBtn = document.getElementById('btn-reset-fingers');
+      if (calc.totalUsedFingers > 0) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      const slotItems = [];
+      studioConfig.designs.forEach((opt) => {
+        const cnt = state.fingers[opt.key] || 0;
+        for (let i = 0; i < cnt; i++) {
+          slotItems.push({ color: opt.slotColor || 'bg-pink-400 border-pink-500', label: opt.name });
+        }
+      });
+      while (slotItems.length < 10) {
+        slotItems.push({ color: 'bg-blush-100 border-blush-200', label: 'Gel Polish' });
+      }
+
+      document.getElementById('finger-slots-visual').innerHTML = slotItems
+        .map(
+          (slot, idx) => `
+          <div title="Finger ${idx + 1}: ${slot.label}" class="flex flex-col items-center gap-1">
+            <div class="w-full h-6 sm:h-7 rounded-t-full rounded-b-lg border transition-all duration-200 ${slot.color}"></div>
+            <span class="text-[9px] font-bold text-burgundy-800/60">${idx + 1}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('design-filter-tabs').innerHTML = FILTER_TABS.map((tab) => {
+        const isActive = state.activeFilter === tab.id;
+        return `
+          <button
+            type="button"
+            onclick="setDesignFilter('${tab.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
+              isActive
+                ? 'bg-burgundy-800 text-white border-burgundy-800 shadow-2xs'
+                : 'bg-ivory-100 text-burgundy-800 border-blush-200 hover:bg-blush-50'
+            }"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+
+      const visibleOptions =
+        state.activeFilter === 'all'
+          ? studioConfig.designs
+          : studioConfig.designs.filter((opt) => opt.tier === state.activeFilter);
+
+      document.getElementById('design-categories-list').innerHTML = visibleOptions
+        .map((opt) => {
+          const count = state.fingers[opt.key] || 0;
+          const unitPrice = Number(opt.price || 0);
+          const subtotal = count * unitPrice;
+          const canAdd = calc.totalUsedFingers < 10;
+          const isMix = opt.tier === 'mix';
+
+          return `
+            <div class="rounded-2xl p-3.5 sm:p-4 border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+              count > 0
+                ? 'border-mauve-500 bg-blush-50/50 shadow-2xs'
+                : isMix
+                ? 'border-emerald-200/90 bg-emerald-50/25 hover:border-emerald-300'
+                : 'border-blush-100 bg-ivory-50/70 hover:border-blush-200'
+            }">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${opt.badgeBg || 'bg-pink-50 text-pink-700 border-pink-200'}">
+                    ${opt.tierLabel}
+                  </span>
+                  <h4 class="font-bold text-burgundy-900 text-sm">${opt.name}</h4>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-blush-200 text-mauve-600">
+                    ${formatRupiah(unitPrice)} / finger
+                  </span>
+                </div>
+                <p class="text-xs text-burgundy-800/80 leading-relaxed">${opt.desc}</p>
+              </div>
+
+              <!-- Stepper Controls -->
+              <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-blush-100 shrink-0">
+                <div class="text-left sm:text-right">
+                  <span class="block text-[10px] text-burgundy-800/60">Subtotal</span>
+                  <span class="text-xs font-extrabold ${count > 0 ? 'text-burgundy-800' : 'text-burgundy-800/45'}">
+                    ${formatRupiah(subtotal)}
+                  </span>
+                </div>
+
+                <div class="inline-flex items-center gap-1 bg-white border border-blush-200 rounded-xl p-1 shadow-2xs">
+                  <button
+                    type="button"
+                    onclick="updateFingerCount('${opt.key}', -1)"
+                    ${count === 0 ? 'disabled' : ''}
+                    aria-label="Decrease ${opt.name}"
+                    class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition ${
+                      count === 0
+                        ? 'text-burgundy-800/25 cursor-not-allowed'
+                        : 'bg-ivory-100 hover:bg-blush-100 text-burgundy-900 active:scale-95'
+                    }"
+                  >
+                    −
+                  </button>
+                  <span class="w-8 text-center text-xs sm:text-sm font-extrabold text-burgundy-900">${count}</span>
+                  <button
+                    type="button"
+                    onclick="updateFingerCount('${opt.key}', 1)"
+                    ${!canAdd ? 'disabled' : ''}
+                    aria-label="Increase ${opt.name}"
+                    class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition ${
+                      !canAdd
+                        ? 'bg-ivory-100 text-burgundy-800/25 cursor-not-allowed'
+                        : 'bg-burgundy-800 hover:bg-burgundy-900 text-white active:scale-95'
+                    }"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderStep3Addons() {
+      const p = studioConfig.prices;
+
+      document.getElementById('addons-list').innerHTML = `
+        <button
+          type="button"
+          onclick="toggleAddon('remGel')"
+          class="w-full text-left rounded-2xl p-3.5 border transition-all flex items-center justify-between gap-3 ${
+            state.addons.remGel ? 'border-burgundy-800 bg-blush-50/50' : 'border-blush-100 bg-ivory-50/70 hover:border-blush-200'
+          }"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs transition shrink-0 ${
+              state.addons.remGel
+                ? 'border-burgundy-800 bg-burgundy-800 text-white'
+                : 'border-blush-300 bg-white text-transparent'
+            }">
+              ✓
+            </span>
+            <div>
+              <h4 class="font-bold text-burgundy-900 text-xs sm:text-sm">Gel Polish Removal</h4>
+              <p class="text-[11px] text-burgundy-800/75">Gentle soak-off for existing gel polish (+20 mins)</p>
+            </div>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-mauve-600 shrink-0">+ ${formatRupiah(p.remGel)}</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleAddon('remExt')"
+          class="w-full text-left rounded-2xl p-3.5 border transition-all flex items-center justify-between gap-3 ${
+            state.addons.remExt ? 'border-burgundy-800 bg-blush-50/50' : 'border-blush-100 bg-ivory-50/70 hover:border-blush-200'
+          }"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs transition shrink-0 ${
+              state.addons.remExt
+                ? 'border-burgundy-800 bg-burgundy-800 text-white'
+                : 'border-blush-300 bg-white text-transparent'
+            }">
+              ✓
+            </span>
+            <div>
+              <h4 class="font-bold text-burgundy-900 text-xs sm:text-sm">Soft Tip / Extension Removal</h4>
+              <p class="text-[11px] text-burgundy-800/75">Careful removal of previous nail extensions (+30 mins)</p>
+            </div>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-mauve-600 shrink-0">+ ${formatRupiah(p.remExt)}</span>
+        </button>
+
+        <div class="rounded-2xl p-3.5 border transition-all flex items-center justify-between gap-3 ${
+          state.addons.charmQty > 0 ? 'border-burgundy-800 bg-blush-50/50' : 'border-blush-100 bg-ivory-50/70'
+        }">
+          <div class="min-w-0">
+            <h4 class="font-bold text-burgundy-900 text-xs sm:text-sm">Statement Charm / Crystal Accent</h4>
+            <p class="text-[11px] text-burgundy-800/75">${formatRupiah(p.charm)} / piece (sparkling gems, pearl accents, charms)</p>
+          </div>
+
+          <div class="inline-flex items-center gap-1 bg-white border border-blush-200 rounded-xl p-1 shrink-0">
+            <button
+              type="button"
+              onclick="updateCharmQty(-1)"
+              ${state.addons.charmQty === 0 ? 'disabled' : ''}
+              class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold ${
+                state.addons.charmQty === 0
+                  ? 'text-burgundy-800/25 cursor-not-allowed'
+                  : 'bg-ivory-100 hover:bg-blush-100 text-burgundy-900'
+              }"
+            >
+              −
+            </button>
+            <span class="w-7 text-center text-xs font-extrabold text-burgundy-900">${state.addons.charmQty}</span>
+            <button
+              type="button"
+              onclick="updateCharmQty(1)"
+              class="w-7 h-7 rounded-lg bg-burgundy-800 hover:bg-burgundy-900 text-white flex items-center justify-center text-sm font-bold"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPaymentDetails() {
+      const box = document.getElementById('payment-detail-box');
+      const pay = studioConfig.paymentInfo;
+      const calc = calculateTotals();
+
+      if (state.selectedPayment === 'Cash') {
+        box.innerHTML = `
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-1.5 font-bold text-burgundy-900">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Pembayaran Tunai (Cash)</span>
+            </div>
+            <p class="text-burgundy-800/90 leading-relaxed">${pay.cashNote}</p>
+            <div class="pt-1.5 mt-1.5 border-t border-blush-100 flex justify-between font-bold text-burgundy-900">
+              <span>Total Dibayar Tunai:</span>
+              <span>${formatRupiah(calc.grandTotal)}</span>
+            </div>
+          </div>
+        `;
+      } else if (state.selectedPayment === 'QRIS') {
+        box.innerHTML = `
+          <div class="space-y-2.5 text-center">
+            <p class="font-bold text-burgundy-900">Scan QRIS — ${studioConfig.studioName}</p>
+            <div class="mx-auto max-w-[230px] rounded-xl overflow-hidden border border-blush-200 bg-white p-1.5 shadow-2xs">
+              <img src="${pay.qrisImage}" alt="QRIS Kuku Slay by Hana" class="w-full h-auto rounded-lg object-contain" />
+            </div>
+            <p class="text-[11px] text-burgundy-800/80 leading-relaxed">
+              Nominal: <strong class="text-burgundy-900">${formatRupiah(calc.grandTotal)}</strong> • Simpan bukti bayar & kirim via WhatsApp setelah klik booking.
+            </p>
+          </div>
+        `;
+      } else if (state.selectedPayment === 'Transfer') {
+        box.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b border-blush-100 pb-1.5">
+              <span class="text-burgundy-800">Atas Nama:</span>
+              <span class="font-extrabold text-burgundy-900">${pay.accountHolder}</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between bg-ivory-100 px-2.5 py-1.5 rounded-lg">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-mauve-600 block">Seabank</span>
+                  <span class="font-extrabold text-burgundy-900 tracking-wide">${pay.seabank}</span>
+                </div>
+                <button type="button" onclick="copyTextValue('${pay.seabank}', 'No. Seabank')" class="px-2 py-1 rounded-md bg-white border border-blush-200 text-[10px] font-bold text-burgundy-800 hover:bg-blush-50">
+                  Salin
+                </button>
+              </div>
+              <div class="flex items-center justify-between bg-ivory-100 px-2.5 py-1.5 rounded-lg">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-mauve-600 block">Bank Jatim</span>
+                  <span class="font-extrabold text-burgundy-900 tracking-wide">${pay.bankJatim}</span>
+                </div>
+                <button type="button" onclick="copyTextValue('${pay.bankJatim}', 'No. Bank Jatim')" class="px-2 py-1 rounded-md bg-white border border-blush-200 text-[10px] font-bold text-burgundy-800 hover:bg-blush-50">
+                  Salin
+                </button>
+              </div>
+              <div class="flex items-center justify-between bg-ivory-100 px-2.5 py-1.5 rounded-lg">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-mauve-600 block">ShopeePay / DANA</span>
+                  <span class="font-extrabold text-burgundy-900 tracking-wide">${pay.ewallet}</span>
+                </div>
+                <button type="button" onclick="copyTextValue('${pay.ewallet}', 'No. ShopeePay/DANA')" class="px-2 py-1 rounded-md bg-white border border-blush-200 text-[10px] font-bold text-burgundy-800 hover:bg-blush-50">
+                  Salin
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderSummary() {
+      const p = studioConfig.prices;
+      const calc = calculateTotals();
+      const listEl = document.getElementById('summary-breakdown-list');
+
+      const rows = [
+        {
+          label: `Manicure (${formatRupiahCompact(p.manicure)}) + Gel Polish (${formatRupiahCompact(p.gelPolos)})`,
+          val: formatRupiah(calc.baseMandatory),
+          highlight: false
+        }
+      ];
+
+      if (state.hasExtension) {
+        rows.push({
+          label: 'Soft Tip Extension (10 Fingers)',
+          val: `+ ${formatRupiah(calc.extCost)}`,
+          highlight: true
+        });
+      }
+
+      studioConfig.designs.forEach((opt) => {
+        const cnt = state.fingers[opt.key] || 0;
+        if (cnt > 0) {
+          const unitPrice = Number(opt.price || 0);
+          rows.push({
+            label: `${opt.name} (${cnt}f × ${formatRupiahCompact(unitPrice)})`,
+            val: `+ ${formatRupiah(cnt * unitPrice)}`,
+            highlight: true
+          });
+        }
+      });
+
+      if (calc.remainingPlainFingers > 0 && calc.totalUsedFingers > 0) {
+        rows.push({
+          label: `Remaining ${calc.remainingPlainFingers} fingers Gel Polish`,
+          val: 'Included',
+          highlight: false
+        });
+      }
+
+      if (state.addons.remGel) {
+        rows.push({
+          label: 'Add-on: Gel Polish Removal',
+          val: `+ ${formatRupiah(calc.remGelCost)}`,
+          highlight: false
+        });
+      }
+      if (state.addons.remExt) {
+        rows.push({
+          label: 'Add-on: Soft Tip Removal',
+          val: `+ ${formatRupiah(calc.remExtCost)}`,
+          highlight: false
+        });
+      }
+      if (state.addons.charmQty > 0) {
+        rows.push({
+          label: `Add-on: Statement Charms (${state.addons.charmQty} pc)`,
+          val: `+ ${formatRupiah(calc.charmCost)}`,
+          highlight: false
+        });
+      }
+
+      listEl.innerHTML = rows
+        .map(
+          (r) => `
+          <div class="flex items-center justify-between gap-2 py-1 px-2.5 rounded-lg ${
+            r.highlight ? 'bg-ivory-100' : ''
+          }">
+            <span class="text-burgundy-900">${r.label}</span>
+            <span class="font-semibold text-burgundy-900 shrink-0">${r.val}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('summary-package-total').textContent = formatRupiah(calc.packageTotal);
+
+      const addonsRow = document.getElementById('summary-addons-row');
+      if (calc.addonsTotal > 0) {
+        addonsRow.classList.remove('hidden');
+        document.getElementById('summary-addons-total').textContent = formatRupiah(calc.addonsTotal);
+      } else {
+        addonsRow.classList.add('hidden');
+      }
+
+      document.getElementById('summary-duration').textContent = formatDuration(calc.durationMins);
+      document.getElementById('summary-grand-total').textContent = formatRupiah(calc.grandTotal);
+
+      document.getElementById('mobile-bar-fingers').textContent = `${calc.totalUsedFingers}/10 styled`;
+      document.getElementById('mobile-bar-duration').textContent = formatDuration(calc.durationMins);
+      document.getElementById('mobile-bar-price').textContent = formatRupiah(calc.grandTotal);
+
+      renderPaymentDetails();
+    }
+
+    function renderAll() {
+      renderHeaderAndSlots();
+      renderStep1Base();
+      renderStep2Prasmanan();
+      renderStep3Addons();
+      renderSummary();
+    }
+
+    // 7. USER INTERACTIONS
+    function toggleExtension() {
+      state.hasExtension = !state.hasExtension;
+      renderStep1Base();
+      renderSummary();
+    }
+
+    function setDesignFilter(filterId) {
+      state.activeFilter = filterId;
+      renderStep2Prasmanan();
+    }
+
+    function updateFingerCount(designKey, delta) {
+      const calc = calculateTotals();
+      if (delta > 0 && calc.totalUsedFingers >= 10) {
+        showToast('All 10 fingers are styled! Reduce another design first.', 'error');
+        return;
+      }
+      state.fingers[designKey] = Math.max(0, (state.fingers[designKey] || 0) + delta);
+      renderStep2Prasmanan();
+      renderSummary();
+    }
+
+    function resetFingers() {
+      Object.keys(state.fingers).forEach((k) => {
+        state.fingers[k] = 0;
+      });
+      renderStep2Prasmanan();
+      renderSummary();
+      showToast('Finger design selection cleared.');
+    }
+
+    function toggleAddon(addonKey) {
+      state.addons[addonKey] = !state.addons[addonKey];
+      renderStep3Addons();
+      renderSummary();
+    }
+
+    function updateCharmQty(delta) {
+      state.addons.charmQty = Math.max(0, state.addons.charmQty + delta);
+      renderStep3Addons();
+      renderSummary();
+    }
+
+    function resetAllSelections() {
+      state.hasExtension = false;
+      Object.keys(state.fingers).forEach((k) => {
+        state.fingers[k] = 0;
+      });
+      state.addons = { remGel: false, remExt: false, charmQty: 0 };
+      renderAll();
+      showToast('Reset ke paket dasar Manicure + Gel Polish.');
+    }
+
+    function selectServiceType(type) {
+      state.selectedServiceType = type;
+      document.querySelectorAll('.service-type-btn').forEach((btn) => {
+        const match = btn.getAttribute('data-service-type') === type;
+        btn.className = match
+          ? 'service-type-btn py-2.5 px-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold text-center transition border-burgundy-800 bg-blush-50 text-burgundy-900'
+          : 'service-type-btn py-2.5 px-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold text-center transition border-blush-200 bg-ivory-100 text-burgundy-800 hover:bg-blush-50/60';
+      });
+    }
+
+    function selectTimeSlot(slot) {
+      state.selectedTimeSlot = slot;
+      renderHeaderAndSlots();
+    }
+
+    function handleDateChange(inputEl) {
+      const day = getDayOfWeek(inputEl.value);
+      if (day === 5) {
+        showToast('Hari Jumat studio libur (Close). Silakan pilih hari lain.', 'error');
+      }
+      renderHeaderAndSlots();
+    }
+
+    function selectPaymentMethod(method) {
+      state.selectedPayment = method;
+      document.querySelectorAll('.payment-method-btn').forEach((btn) => {
+        const match = btn.getAttribute('data-payment') === method;
+        btn.className = match
+          ? 'payment-method-btn py-2.5 px-2 rounded-xl border text-xs font-bold text-center transition border-burgundy-800 bg-burgundy-800 text-white shadow-2xs'
+          : 'payment-method-btn py-2.5 px-2 rounded-xl border text-xs font-bold text-center transition border-blush-200 bg-white text-burgundy-900 hover:bg-blush-50';
+      });
+      renderPaymentDetails();
+    }
+
+    // 8. FOTO INSPO UPLOAD HANDLERS
+    function handleInspoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remainingSlots = 3 - state.inspoPhotos.length;
+      if (remainingSlots <= 0) {
+        showToast('Maksimal 3 foto inspo yang dapat diunggah.', 'error');
+        event.target.value = '';
+        return;
+      }
+
+      const filesToRead = files.slice(0, remainingSlots);
+      filesToRead.forEach((file) => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          state.inspoPhotos.push({
+            name: file.name,
+            dataUrl: e.target.result
+          });
+          renderInspoPreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      if (files.length > remainingSlots) {
+        showToast('Hanya 3 foto pertama yang ditambahkan.', 'info');
+      }
+      event.target.value = '';
+    }
+
+    function removeInspoPhoto(index) {
+      state.inspoPhotos.splice(index, 1);
+      renderInspoPreviews();
+    }
+
+    function renderInspoPreviews() {
+      const countBadge = document.getElementById('inspo-count-badge');
+      const grid = document.getElementById('inspo-preview-grid');
+      countBadge.textContent = `${state.inspoPhotos.length}/3 Foto`;
+
+      if (state.inspoPhotos.length === 0) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      grid.innerHTML = state.inspoPhotos
+        .map(
+          (photo, idx) => `
+          <div class="relative group rounded-xl overflow-hidden border border-blush-200 aspect-square bg-white">
+            <img src="${photo.dataUrl}" alt="Inspo ${idx + 1}" class="w-full h-full object-cover" />
+            <button
+              type="button"
+              onclick="removeInspoPhoto(${idx})"
+              title="Hapus foto"
+              class="absolute top-1 right-1 w-6 h-6 rounded-full bg-burgundy-900/80 text-white text-xs font-bold flex items-center justify-center hover:bg-red-600"
+            >
+              ✕
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // 9. BOOKING SUBMISSION & WHATSAPP MESSAGE BUILDER
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+
+      const custName = document.getElementById('cust-name').value.trim();
+      const bookingDate = document.getElementById('booking-date').value;
+      const bookingNotes = document.getElementById('booking-notes').value.trim();
+      const inspoLink = document.getElementById('inspo-link').value.trim();
+
+      if (!custName || !bookingDate) {
+        showToast('Mohon isi nama dan tanggal booking terlebih dahulu.', 'error');
+        return;
+      }
+
+      if (getDayOfWeek(bookingDate) === 5 || !state.selectedTimeSlot) {
+        showToast('Hari Jumat studio Close. Silakan pilih tanggal lain.', 'error');
+        return;
+      }
+
+      const p = studioConfig.prices;
+      const pay = studioConfig.paymentInfo;
+      const calc = calculateTotals();
+      const formattedDate = formatIndonesianDate(bookingDate);
+      const scheduleText = `${formattedDate} • ${state.selectedTimeSlot}`;
+
+      const receiptItems = [
+        {
+          text: `Manicure (${formatRupiahCompact(p.manicure)}) + Gel Polish (${formatRupiahCompact(p.gelPolos)})`,
+          price: formatRupiah(calc.baseMandatory)
+        }
+      ];
+
+      if (state.hasExtension) {
+        receiptItems.push({
+          text: 'Soft Tip Extension (10 Fingers)',
+          price: `+ ${formatRupiah(calc.extCost)}`
+        });
+      }
+
+      studioConfig.designs.forEach((opt) => {
+        const cnt = state.fingers[opt.key] || 0;
+        if (cnt > 0) {
+          const unitPrice = Number(opt.price || 0);
+          receiptItems.push({
+            text: `${opt.name} (${cnt}f × ${formatRupiahCompact(unitPrice)})`,
+            price: `+ ${formatRupiah(cnt * unitPrice)}`
+          });
+        }
+      });
+
+      if (calc.remainingPlainFingers > 0 && calc.totalUsedFingers > 0) {
+        receiptItems.push({
+          text: `Remaining ${calc.remainingPlainFingers} fingers Gel Polish`,
+          price: 'Included'
+        });
+      }
+
+      if (state.addons.remGel) {
+        receiptItems.push({
+          text: 'Add-on: Gel Polish Removal',
+          price: `+ ${formatRupiah(calc.remGelCost)}`
+        });
+      }
+      if (state.addons.remExt) {
+        receiptItems.push({
+          text: 'Add-on: Soft Tip Removal',
+          price: `+ ${formatRupiah(calc.remExtCost)}`
+        });
+      }
+      if (state.addons.charmQty > 0) {
+        receiptItems.push({
+          text: `Add-on: Statement Charms (${state.addons.charmQty} pc)`,
+          price: `+ ${formatRupiah(calc.charmCost)}`
+        });
+      }
+
+      document.getElementById('rec-name').textContent = custName;
+      document.getElementById('rec-type').textContent = state.selectedServiceType;
+      document.getElementById('rec-schedule').textContent = scheduleText;
+      document.getElementById('rec-payment').textContent = state.selectedPayment;
+      document.getElementById('rec-duration').textContent = formatDuration(calc.durationMins);
+      document.getElementById('rec-total').textContent = formatRupiah(calc.grandTotal);
+
+      // Inspo in Modal
+      const inspoRow = document.getElementById('rec-inspo-row');
+      if (state.inspoPhotos.length > 0 || inspoLink) {
+        inspoRow.classList.remove('hidden');
+        document.getElementById('rec-inspo-count').textContent = state.inspoPhotos.length;
+        document.getElementById('rec-inspo-thumbs').innerHTML = state.inspoPhotos
+          .map(
+            (ph) => `<img src="${ph.dataUrl}" class="w-14 h-14 rounded-lg object-cover border border-blush-200 shrink-0" />`
+          )
+          .join('');
+        const linkEl = document.getElementById('rec-inspo-link-text');
+        if (inspoLink) {
+          linkEl.classList.remove('hidden');
+          linkEl.textContent = `Link Inspo: ${inspoLink}`;
+        } else {
+          linkEl.classList.add('hidden');
+        }
+      } else {
+        inspoRow.classList.add('hidden');
+      }
+
+      const notesRow = document.getElementById('rec-notes-row');
+      if (bookingNotes) {
+        notesRow.classList.remove('hidden');
+        document.getElementById('rec-notes').textContent = bookingNotes;
+      } else {
+        notesRow.classList.add('hidden');
+      }
+
+      document.getElementById('rec-items').innerHTML = receiptItems
+        .map(
+          (item) => `
+          <div class="flex justify-between gap-2">
+            <span class="text-burgundy-900">${item.text}</span>
+            <span class="font-semibold text-burgundy-900 shrink-0">${item.price}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      let paymentWaNote = `• Metode Bayar: *${state.selectedPayment}*`;
+      if (state.selectedPayment === 'Transfer') {
+        paymentWaNote += ` (a.n ${pay.accountHolder})`;
+      }
+
+      const waLines = [
+        `Halo *${studioConfig.studioName}*! Saya ingin reservasi slot *Curated Nail Buffet*:`,
+        ``,
+        `*BOOKING DETAILS*`,
+        `• Nama: ${custName}`,
+        `• Layanan: ${state.selectedServiceType}`,
+        `• Jadwal: ${scheduleText}`,
+        paymentWaNote,
+        ``,
+        `*CUSTOM SET (${calc.totalUsedFingers}/10 Styled Fingers)*`,
+        ...receiptItems.map((i) => `• ${i.text}: ${i.price}`),
+        ``,
+        `• Estimasi Waktu: *${formatDuration(calc.durationMins)}*`,
+        `• *ESTIMATED TOTAL: ${formatRupiah(calc.grandTotal)}*`,
+        bookingNotes ? `• Catatan / Request: _${bookingNotes}_` : '',
+        inspoLink ? `• Link Inspo: ${inspoLink}` : '',
+        state.inspoPhotos.length > 0 ? `• Foto Inspo: *${state.inspoPhotos.length} foto* (akan saya lampirkan di bawah chat ini)` : '',
+        ``,
+        `Mohon info ketersediaan slotnya ya kak. Terima kasih!`
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''));
+
+      const fullMessage = waLines.join('\n');
+      state.lastFormattedReceipt = fullMessage;
+
+      document.getElementById('wa-direct-link').href = `https://wa.me/${studioConfig.waNumber}?text=${encodeURIComponent(fullMessage)}`;
+
+      openModal('receipt-modal');
+    }
+
+    function copyReceiptText() {
+      if (!state.lastFormattedReceipt) return;
+      copyTextValue(state.lastFormattedReceipt, 'Booking summary');
+    }
+
+    function copyTextValue(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin!`);
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 10. OWNER ADMIN AUTHENTICATION & LIVE EDITOR (PASSCODE: 262126)
+    function openOwnerAuthOrPanel() {
+      if (isOwnerUnlocked) {
+        populateOwnerAdminForm();
+        openModal('owner-admin-modal');
+      } else {
+        document.getElementById('owner-pass-input').value = '';
+        openModal('owner-login-modal');
+        setTimeout(() => document.getElementById('owner-pass-input').focus(), 100);
+      }
+    }
+
+    function verifyOwnerPassword(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('owner-pass-input').value.trim();
+      if (inputVal === OWNER_PASSCODE) {
+        isOwnerUnlocked = true;
+        closeModal('owner-login-modal');
+        updateOwnerBadgeUI();
+        populateOwnerAdminForm();
+        openModal('owner-admin-modal');
+        showToast('Mode Owner aktif! Selamat mengedit halaman.');
+      } else {
+        showToast('Password salah! Akses ditolak.', 'error');
+        document.getElementById('owner-pass-input').value = '';
+        document.getElementById('owner-pass-input').focus();
+      }
+    }
+
+    function lockOwnerMode() {
+      isOwnerUnlocked = false;
+      updateOwnerBadgeUI();
+      closeModal('owner-admin-modal');
+      showToast('Mode Owner dikunci kembali.');
+    }
+
+    function updateOwnerBadgeUI() {
+      const btn = document.getElementById('btn-owner-mode');
+      const lbl = document.getElementById('owner-btn-label');
+      if (isOwnerUnlocked) {
+        btn.className =
+          'shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold shadow-2xs transition';
+        lbl.textContent = 'Admin Active';
+      } else {
+        btn.className =
+          'shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blush-200 bg-white hover:bg-blush-50 text-burgundy-900 text-xs font-bold shadow-2xs transition active:scale-95';
+        lbl.textContent = 'Owner';
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      ['prices', 'designs', 'payment'].forEach((t) => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-admin-tab') === tabName;
+        btn.className = active
+          ? 'admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-burgundy-800 text-burgundy-900 bg-white'
+          : 'admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-burgundy-800/70 hover:text-burgundy-900';
+      });
+    }
+
+    function populateOwnerAdminForm() {
+      const p = studioConfig.prices;
+      const pay = studioConfig.paymentInfo;
+
+      document.getElementById('adm-manicure').value = p.manicure;
+      document.getElementById('adm-gelPolos').value = p.gelPolos;
+      document.getElementById('adm-extension').value = p.extension;
+      document.getElementById('adm-remGel').value = p.remGel;
+      document.getElementById('adm-remExt').value = p.remExt;
+      document.getElementById('adm-charm').value = p.charm;
+
+      document.getElementById('adm-studioName').value = studioConfig.studioName;
+      document.getElementById('adm-waNumber').value = studioConfig.waNumber;
+      document.getElementById('adm-hours').value = studioConfig.hours;
+      document.getElementById('adm-cashNote').value = pay.cashNote;
+      document.getElementById('adm-accountHolder').value = pay.accountHolder;
+      document.getElementById('adm-seabank').value = pay.seabank;
+      document.getElementById('adm-bankjatim').value = pay.bankJatim;
+      document.getElementById('adm-ewallet').value = pay.ewallet;
+
+      renderAdminDesignsEditor();
+    }
+
+    function renderAdminDesignsEditor() {
+      const container = document.getElementById('admin-designs-editor-list');
+      container.innerHTML = studioConfig.designs
+        .map(
+          (d, idx) => `
+          <div class="p-3.5 rounded-2xl bg-ivory-100 border border-blush-200 space-y-2.5" data-design-idx="${idx}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-burgundy-900">Item #${idx + 1} (${d.tierLabel})</span>
+              <button
+                type="button"
+                onclick="adminRemoveDesign(${idx})"
+                class="text-[11px] font-bold text-red-600 hover:underline"
+              >
+                Hapus
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="sm:col-span-5">
+                <label class="block text-[10px] font-bold text-burgundy-800 mb-0.5">Nama Desain</label>
+                <input type="text" class="adm-des-name w-full px-2.5 py-1.5 rounded-lg bg-white border border-blush-200 font-semibold" value="${d.name.replace(/"/g, '&quot;')}" />
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-[10px] font-bold text-burgundy-800 mb-0.5">Kategori</label>
+                <select class="adm-des-tier w-full px-2.5 py-1.5 rounded-lg bg-white border border-blush-200 font-semibold">
+                  <option value="luxe" ${d.tier === 'luxe' ? 'selected' : ''}>Luxe & Glow</option>
+                  <option value="editorial" ${d.tier === 'editorial' ? 'selected' : ''}>Editorial Texture</option>
+                  <option value="artistry" ${d.tier === 'artistry' ? 'selected' : ''}>Artistry & 3D</option>
+                  <option value="mix" ${d.tier === 'mix' ? 'selected' : ''}>Mix Combo (Layering)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[10px] font-bold text-burgundy-800 mb-0.5">Harga / Jari (Rp)</label>
+                <input type="number" step="500" class="adm-des-price w-full px-2.5 py-1.5 rounded-lg bg-white border border-blush-200 font-bold" value="${d.price}" />
+              </div>
+              <div class="sm:col-span-12">
+                <label class="block text-[10px] font-bold text-burgundy-800 mb-0.5">Deskripsi Singkat</label>
+                <input type="text" class="adm-des-desc w-full px-2.5 py-1.5 rounded-lg bg-white border border-blush-200" value="${d.desc.replace(/"/g, '&quot;')}" />
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function adminAddNewDesign() {
+      const newKey = 'custom_' + Date.now();
+      studioConfig.designs.push({
+        key: newKey,
+        tier: 'mix',
+        tierLabel: 'Mix Combo (2 Layer)',
+        name: 'Mix: Custom Combo Baru',
+        price: 7000,
+        desc: 'Kombinasi desain 2 teknik dalam satu jari sesuai request.',
+        durationPerFinger: 6,
+        badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        slotColor: 'bg-emerald-500 border-emerald-600'
+      });
+      syncFingerStateKeys();
+      renderAdminDesignsEditor();
+      showToast('Varian desain baru ditambahkan di bagian paling bawah.');
+    }
+
+    function adminRemoveDesign(idx) {
+      if (studioConfig.designs.length <= 1) {
+        showToast('Minimal harus ada 1 desain aktif.', 'error');
+        return;
+      }
+      const removed = studioConfig.designs.splice(idx, 1)[0];
+      if (removed && state.fingers[removed.key] !== undefined) {
+        delete state.fingers[removed.key];
+      }
+      renderAdminDesignsEditor();
+    }
+
+    function saveOwnerAdminChanges() {
+      if (!isOwnerUnlocked) return;
+
+      studioConfig.prices.manicure = Math.max(0, Number(document.getElementById('adm-manicure').value || 0));
+      studioConfig.prices.gelPolos = Math.max(0, Number(document.getElementById('adm-gelPolos').value || 0));
+      studioConfig.prices.extension = Math.max(0, Number(document.getElementById('adm-extension').value || 0));
+      studioConfig.prices.remGel = Math.max(0, Number(document.getElementById('adm-remGel').value || 0));
+      studioConfig.prices.remExt = Math.max(0, Number(document.getElementById('adm-remExt').value || 0));
+      studioConfig.prices.charm = Math.max(0, Number(document.getElementById('adm-charm').value || 0));
+
+      studioConfig.studioName = document.getElementById('adm-studioName').value.trim() || DEFAULT_STUDIO_CONFIG.studioName;
+      studioConfig.waNumber = document.getElementById('adm-waNumber').value.trim() || DEFAULT_STUDIO_CONFIG.waNumber;
+      studioConfig.hours = document.getElementById('adm-hours').value.trim() || DEFAULT_STUDIO_CONFIG.hours;
+
+      studioConfig.paymentInfo.cashNote = document.getElementById('adm-cashNote').value.trim() || DEFAULT_STUDIO_CONFIG.paymentInfo.cashNote;
+      studioConfig.paymentInfo.accountHolder = document.getElementById('adm-accountHolder').value.trim() || 'Aisyatutsaniyah';
+      studioConfig.paymentInfo.seabank = document.getElementById('adm-seabank').value.trim() || '901655773714';
+      studioConfig.paymentInfo.bankJatim = document.getElementById('adm-bankjatim').value.trim() || '1016149175';
+      studioConfig.paymentInfo.ewallet = document.getElementById('adm-ewallet').value.trim() || '085859556966';
+
+      // Collect edited designs
+      const rows = document.querySelectorAll('#admin-designs-editor-list [data-design-idx]');
+      const tierMeta = {
+        luxe: { tierLabel: 'Luxe & Glow', badgeBg: 'bg-pink-50 text-pink-700 border-pink-200', slotColor: 'bg-pink-400 border-pink-500' },
+        editorial: { tierLabel: 'Editorial Texture', badgeBg: 'bg-amber-50 text-amber-800 border-amber-200', slotColor: 'bg-amber-400 border-amber-500' },
+        artistry: { tierLabel: 'Artistry & 3D', badgeBg: 'bg-purple-50 text-purple-700 border-purple-200', slotColor: 'bg-purple-500 border-purple-600' },
+        mix: { tierLabel: 'Mix Combo (Layering)', badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200', slotColor: 'bg-emerald-500 border-emerald-600' }
+      };
+
+      rows.forEach((row) => {
+        const idx = Number(row.getAttribute('data-design-idx'));
+        const item = studioConfig.designs[idx];
+        if (!item) return;
+        const newName = row.querySelector('.adm-des-name').value.trim();
+        const newTier = row.querySelector('.adm-des-tier').value;
+        const newPrice = Math.max(0, Number(row.querySelector('.adm-des-price').value || 0));
+        const newDesc = row.querySelector('.adm-des-desc').value.trim();
+
+        item.name = newName || item.name;
+        item.tier = newTier;
+        item.price = newPrice;
+        item.desc = newDesc;
+        item.tierLabel = tierMeta[newTier]?.tierLabel || item.tierLabel;
+        item.badgeBg = tierMeta[newTier]?.badgeBg || item.badgeBg;
+        item.slotColor = tierMeta[newTier]?.slotColor || item.slotColor;
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(studioConfig));
+      } catch (e) {}
+
+      syncFingerStateKeys();
+      renderAll();
+      closeModal('owner-admin-modal');
+      showToast('Semua perubahan berhasil disimpan dan diterapkan!');
+    }
+
+    function resetStudioConfigToDefault() {
+      if (!isOwnerUnlocked) return;
+      localStorage.removeItem(STORAGE_KEY);
+      studioConfig = JSON.parse(JSON.stringify(DEFAULT_STUDIO_CONFIG));
+      syncFingerStateKeys();
+      populateOwnerAdminForm();
+      renderAll();
+      showToast('Pengaturan dikembalikan ke konfigurasi awal.');
+    }
+
+    // 11. MODAL HELPERS
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    ['receipt-modal', 'owner-login-modal', 'owner-admin-modal'].forEach((modalId) => {
+      document.getElementById(modalId).addEventListener('click', (e) => {
+        if (e.target.id === modalId) closeModal(modalId);
+      });
+    });
+
+    // 12. INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+
+      const defaultDate = new Date(today);
+      defaultDate.setDate(defaultDate.getDate() + 1);
+      if (defaultDate.getDay() === 5) {
+        defaultDate.setDate(defaultDate.getDate() + 1);
+      }
+
+      const dYyyy = defaultDate.getFullYear();
+      const dMm = String(defaultDate.getMonth() + 1).padStart(2, '0');
+      const dDd = String(defaultDate.getDate()).padStart(2, '0');
+      const defaultDateStr = `${dYyyy}-${dMm}-${dDd}`;
+
+      const dateInput = document.getElementById('booking-date');
+      dateInput.min = todayStr;
+      dateInput.value = defaultDateStr;
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
